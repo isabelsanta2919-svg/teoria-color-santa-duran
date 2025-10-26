@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Profesor - Teoría del Color</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+        }
+
+        .refresh-btn {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f0f0f0;
+            color: #333;
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr {
+            transition: background-color 0.3s;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .score-excellent {
+            background: #4CAF50;
+        }
+
+        .score-good {
+            background: #2196F3;
+        }
+
+        .score-fair {
+            background: #FF9800;
+        }
+
+        .score-poor {
+            background: #f44336;
+        }
+
+        .status-submitted {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .status-draft {
+            color: #FF9800;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            padding: 8px 15px;
+            font-size: 0.9em;
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 800px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            font-size: 1.8em;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .detail-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .image-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.5em;
+            color: #667eea;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Panel del Profesor</h1>
+            <p>Teoría del Color - 1er Grado | Maestra: Santa Durán</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalStudents">0</h3>
+                <p>Total Estudiantes</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="submittedCount">0</h3>
+                <p>Enviadas</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="averageScore">0</h3>
+                <p>Promedio</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="excellentCount">0</h3>
+                <p>Excelentes (90+)</p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre...">
+            </div>
+            <button class="export-btn" onclick="exportToExcel()">📥 Exportar a Excel</button>
+            <button class="refresh-btn" onclick="loadAssignments()">🔄 Actualizar</button>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterAssignments('all', event)">Todas</button>
+            <button class="filter-btn" onclick="filterAssignments('submitted', event)">Enviadas</button>
+            <button class="filter-btn" onclick="filterAssignments('draft', event)">Borradores</button>
+            <button class="filter-btn" onclick="filterAssignments('excellent', event)">Excelentes (90+)</button>
+        </div>
+
+        <div id="loading" class="loading">
+            <p>⏳ Cargando asignaciones...</p>
+        </div>
+
+        <div id="noData" class="no-data" style="display: none;">
+            <p>📝 No hay asignaciones aún</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Las asignaciones aparecerán aquí cuando los estudiantes las completen</p>
+        </div>
+
+        <div class="table-container" id="tableContainer" style="display: none;">
+            <table id="assignmentsTable">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Parte 1</th>
+                        <th>Parte 2</th>
+                        <th>Parte 3</th>
+                        <th>Parte 4</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="assignmentsBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para ver detalles -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalStudentName"></h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, onValue } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // 🔥 TUS CREDENCIALES DE FIREBASE (Ya configuradas)
+        const firebaseConfig = {
+            apiKey: "AIzaSyB1DIltaYB7uHLC3SdSfMASuRv3OnIGLGY",
+            authDomain: "teoria-color-santa-duran.firebaseapp.com",
+            databaseURL: "https://teoria-color-santa-duran-default-rtdb.firebaseio.com",
+            projectId: "teoria-color-santa-duran",
+            storageBucket: "teoria-color-santa-duran.firebasestorage.app",
+            messagingSenderId: "300616934381",
+            appId: "1:300616934381:web:895d1da7cb0ed6dc777de4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        let allAssignments = [];
+        let filteredAssignments = [];
+        let currentFilter = 'all';
+
+        window.loadAssignments = function() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('tableContainer').style.display = 'none';
+            document.getElementById('noData').style.display = 'none';
+
+            const assignmentsRef = ref(database, 'assignments');
+            onValue(assignmentsRef, (snapshot) => {
+                allAssignments = [];
+                
+                snapshot.forEach((childSnapshot) => {
+                    const data = childSnapshot.val();
+                    allAssignments.push({
+                        id: childSnapshot.key,
+                        ...data
+                    });
+                });
+
+                allAssignments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+                updateStats();
+                filterAssignments(currentFilter);
+                
+                document.getElementById('loading').style.display = 'none';
+                
+                if (allAssignments.length === 0) {
+                    document.getElementById('noData').style.display = 'block';
+                } else {
+                    document.getElementById('tableContainer').style.display = 'block';
+                }
+            });
+        };
+
+        function updateStats() {
+            const total = allAssignments.length;
+            const submitted = allAssignments.filter(a => a.submitted).length;
+            const scores = allAssignments.filter(a => a.submitted).map(a => a.totalScore);
+            const average = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
+            const excellent = allAssignments.filter(a => a.totalScore >= 90).length;
+
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('submittedCount').textContent = submitted;
+            document.getElementById('averageScore').textContent = average;
+            document.getElementById('excellentCount').textContent = excellent;
+        }
+
+        window.filterAssignments = function(filter, event) {
+            currentFilter = filter;
+
+            if (event) {
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+
+            switch(filter) {
+                case 'submitted':
+                    filteredAssignments = allAssignments.filter(a => a.submitted);
+                    break;
+                case 'draft':
+                    filteredAssignments = allAssignments.filter(a => !a.submitted);
+                    break;
+                case 'excellent':
+                    filteredAssignments = allAssignments.filter(a => a.totalScore >= 90);
+                    break;
+                default:
+                    filteredAssignments = [...allAssignments];
+            }
+
+            renderTable();
+        };
+
+        function renderTable() {
+            const tbody = document.getElementById('assignmentsBody');
+            tbody.innerHTML = '';
+
+            if (filteredAssignments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 30px; color: #999;">No se encontraron asignaciones con este filtro</td></tr>';
+                return;
+            }
+
+            filteredAssignments.forEach(assignment => {
+                const row = document.createElement('tr');
+                
+                const date = new Date(assignment.timestamp);
+                const formattedDate = date.toLocaleDateString('es-ES', { 
+                    day: '2-digit', 
+                    month: '2-digit', 
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                const scoreClass = getScoreClass(assignment.totalScore);
+                const status = assignment.submitted ? 
+                    '<span class="status-submitted">✓ Enviada</span>' : 
+                    '<span class="status-draft">⚠ Borrador</span>';
+
+                row.innerHTML = `
+                    <td><strong>${assignment.studentName}</strong></td>
+                    <td>${formattedDate}</td>
+                    <td>${status}</td>
+                    <td>${assignment.part1.score}/20</td>
+                    <td>${assignment.part2.score}/25</td>
+                    <td>${assignment.part3.score}/20</td>
+                    <td>${assignment.part4.score}/35</td>
+                    <td><span class="score-badge ${scoreClass}">${assignment.totalScore}/100</span></td>
+                    <td><button class="view-btn" onclick="viewDetails('${assignment.id}')">👁 Ver</button></td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function getScoreClass(score) {
+            if (score >= 90) return 'score-excellent';
+            if (score >= 70) return 'score-good';
+            if (score >= 50) return 'score-fair';
+            return 'score-poor';
+        }
+
+        window.viewDetails = function(id) {
+            const assignment = allAssignments.find(a => a.id === id);
+            if (!assignment) return;
+
+            document.getElementById('modalStudentName').textContent = assignment.studentName;
+
+            const date = new Date(assignment.timestamp);
+            const formattedDate = date.toLocaleDateString('es-ES', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            let modalHTML = `
+                <div class="detail-section">
+                    <h3>📋 Información General</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Fecha de entrega:</span>
+                        <span class="detail-value">${formattedDate}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Estado:</span>
+                        <span class="detail-value">${assignment.submitted ? '✓ Enviada' : '⚠ Borrador'}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Calificación Total:</span>
+                        <span class="detail-value"><strong style="font-size: 1.3em; color: #4CAF50;">${assignment.totalScore}/100</strong></span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🌈 Parte 1: Colores Primarios (${assignment.part1.score}/20)</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Colores seleccionados:</span>
+                        <span class="detail-value">${assignment.part1.selectedColors

@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teoría del Color - Asignación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .student-info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 3px solid #2196F3;
+        }
+
+        .student-info label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #1976D2;
+            font-size: 1.2em;
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .score-display {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 3px solid #e0e0e0;
+            border-radius: 15px;
+            background: #fafafa;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .points {
+            background: #FFC107;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .question p {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .color-option {
+            height: 80px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 4px solid #ddd;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            user-select: none;
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .color-option.selected {
+            border-color: #4CAF50;
+            border-width: 5px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .mix-section {
+            margin-top: 30px;
+        }
+
+        .mix-question {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .mix-question h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .mix-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .mix-inputs input {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .mix-inputs .plus {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .mix-inputs .equals {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .result-color {
+            padding: 12px 20px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1em;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+            border: 2px solid #4CAF50;
+        }
+
+        .feedback.incorrect {
+            background: #ffcdd2;
+            color: #c62828;
+            border: 2px solid #f44336;
+        }
+
+        .comp-pair {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .comp-pair label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .instructions-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #2196F3;
+            margin-bottom: 20px;
+        }
+
+        .instructions-box h3 {
+            color: #1976D2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .instructions-box ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .instructions-box li {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .checklist {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .checklist h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            font-size: 1.1em;
+            flex: 1;
+        }
+
+        .checkbox-item .pts {
+            background: #FFC107;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            background: white;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .image-preview {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+        }
+
+        .final-score {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            margin-top: 30px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .auto-save {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.3s;
+            z-index: 1000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .color-option {
+                height: 60px;
+                font-size: 0.9em;
+            }
+
+            .mix-inputs {
+                flex-direction: column;
+            }
+
+            .auto-save {
+                top: 10px;
+                right: 10px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auto-save" id="autoSave">✓ Guardado automáticamente</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Aventura del Color 🎨</h1>
+            <p>¡Demuestra lo que aprendiste sobre la Teoría del Color!</p>
+            <p><strong>Maestra: Santa Durán | 1er Grado</strong></p>
+        </div>
+
+        <div class="student-info">
+            <label for="studentName">📝 Escribe tu nombre completo:</label>
+            <input type="text" id="studentName" placeholder="Ejemplo: Juan Pérez" required>
+        </div>
+
+        <div class="score-display" id="scoreDisplay">Puntos: 0/100</div>
+
+        <!-- Parte 1 -->
+        <div class="section">
+            <h2>🌈 Parte 1: Identificar Colores Primarios <span class="points">20 pts</span></h2>
+            
+            <div class="question">
+                <p>1. Selecciona los tres colores primarios:</p>
+                <div class="color-palette" id="primaryColors">
+                    <div class="color-option" style="background: #FF0000;" data-color="rojo">Rojo</div>
+                    <div class="color-option" style="background: #00FF00;" data-color="verde">Verde</div>
+                    <div class="color-option" style="background: #0000FF;" data-color="azul">Azul</div>
+                    <div class="color-option" style="background: #FFFF00;" data-color="amarillo">Amarillo</div>
+                    <div class="color-option" style="background: #FF6600;" data-color="naranja">Naranja</div>
+                    <div class="color-option" style="background: #800080;" data-color="morado">Morado</div>
+                </div>
+                <button onclick="checkPrimary()">Verificar Respuesta</button>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+        </div>
+
+        <!-- Parte 2 -->
+        <div class="section">
+            <h2>🎯 Parte 2: Mezclar Colores Secundarios <span class="points">25 pts</span></h2>
+            
+            <div class="question">
+                <p>2. Escribe qué dos colores primarios mezclas:</p>
+                
+                <div class="mix-section">
+                    <div class="mix-question">
+                        <h3>🊠¿Cómo hago el color NARANJA?</h3>
+                        <div class="mix-inputs">
+                            <input type="text" id="mix1a" placeholder="Primer color">
+                            <span class="plus">+</span>
+                            <input type="text" id="mix1b" placeholder="Segundo color">
+                            <span class="equals">=</span>
+                            <div class="result-color" style="background: #FF6600; color: white;">Naranja</div>
+                        </div>
+                    </div>
+
+                    <div class="mix-question">
+                        <h3>🌿 ¿Cómo hago el color VERDE?</h3>
+                        <div class="mix-inputs">
+                            <input type="text" id="mix2a" placeholder="Primer color">
+                            <span class="plus">+</span>
+                            <input type="text" id="mix2b" placeholder="Segundo color">
+                            <span class="equals">=</span>
+                            <div class="result-color" style="background: #00FF00; color: white;">Verde</div>
+                        </div>
+                    </div>
+
+                    <div class="mix-question">
+                        <h3>🍇 ¿Cómo hago el color MORADO?</h3>
+                        <div class="mix-inputs">
+                            <input type="text" id="mix3a" placeholder="Primer color">
+                            <span class="plus">+</span>
+                            <input type="text" id="mix3b" placeholder="Segundo color">
+                            <span class="equals">=</span>
+                            <div class="result-color" style="background: #800080; color: white;">Morado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="checkSecondary()">Verificar Mezclas</button>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+        </div>
+
+        <!-- Parte 3 -->
+        <div class="section">
+            <h2>💫 Parte 3: Colores Complementarios <span class="points">20 pts</span></h2>
+            
+            <div class="question">
+                <p>3. Escribe el color complementario de cada uno:</p>
+                
+                <div class="comp-pair">
+                    <label>El complementario del ROJO es:</label>
+                    <input type="text" id="comp1" placeholder="Escribe el color aquí...">
+                </div>
+
+                <div class="comp-pair">
+                    <label>El complementario del AZUL es:</label>
+                    <input type="text" id="comp2" placeholder="Escribe el color aquí...">
+                </div>
+
+                <div class="comp-pair">
+                    <label>El complementario del AMARILLO es:</label>
+                    <input type="text" id="comp3" placeholder="Escribe el color aquí...">
+                </div>
+
+                <button onclick="checkComplementary()">Verificar Respuestas</button>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+        </div>
+
+        <!-- Parte 4 -->
+        <div class="section">
+            <h2>🎨 Parte 4: El Círculo Cromático <span class="points">35 pts</span></h2>
+            
+            <div class="question">
+                <div class="instructions-box">
+                    <h3>📋 El Círculo Cromático</h3>
+                    <p>El círculo cromático organiza los colores en un orden específico</p>
+                    
+                    <h4 style="margin-top: 15px; color: #1976D2;">Actividad: Crea tu Círculo Cromático</h4>
+                    <ol>
+                        <li>Consigue una cartulina blanca o de color claro</li>
+                        <li>Dibuja un círculo grande en el centro</li>
+                        <li>Divide el círculo en 6 partes iguales</li>
+                        <li>Pinta los colores primarios dejando un espacio entre cada uno</li>
+                        <li>Pinta los colores secundarios en los espacios vacíos</li>
+                        <li>Decora el borde</li>
+                        <li>Toma una foto de tu trabajo</li>
+                    </ol>
+                </div>
+
+                <div class="checklist">
+                    <h4>✅ Lista de Verificación</h4>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check1" onchange="updateCircleScore()">
+                        <label for="check1">Dibujé el círculo correctamente</label>
+                        <span class="pts">5 pts</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check2" onchange="updateCircleScore()">
+                        <label for="check2">Pinté los 3 colores primarios</label>
+                        <span class="pts">10 pts</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check3" onchange="updateCircleScore()">
+                        <label for="check3">Pinté los 3 colores secundarios</label>
+                        <span class="pts">10 pts</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check4" onchange="updateCircleScore()">
+                        <label for="check4">Los colores están en el orden correcto</label>
+                        <span class="pts">5 pts</span>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check5" onchange="updateCircleScore()">
+                        <label for="check5">Tomé una foto de mi trabajo</label>
+                        <span class="pts">5 pts</span>
+                    </div>
+                </div>
+
+                <div class="upload-area" onclick="document.getElementById('photoUpload').click()">
+                    <div style="font-size: 3em; margin-bottom: 10px;">📸</div>
+                    <h3 style="color: #667eea; margin-bottom: 10px;">Sube la foto de tu Círculo Cromático</h3>
+                    <p style="color: #666; margin-bottom: 15px;">Haz clic aquí para seleccionar tu imagen</p>
+                    <label class="upload-btn">
+                        Seleccionar Imagen
+                        <input type="file" id="photoUpload" accept="image/*" onchange="handleImageUpload(event)">
+                    </label>
+                </div>
+
+                <div class="image-preview" id="imagePreview">
+                    <img id="uploadedImage" src="" alt="Círculo Cromático">
+                </div>
+
+                <div class="feedback" id="feedback4"></div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <h3>⏳ Enviando tu asignación...</h3>
+            <p>Por favor espera un momento</p>
+        </div>
+
+        <div class="submit-section">
+            <h2>✨ ¡Envía tu asignación! ✨</h2>
+            <button onclick="submitAssignment()" id="submitBtn">Enviar Asignación</button>
+        </div>
+
+        <div class="final-score" id="finalScore">
+            <h2>🎉 ¡Asignación Enviada! 🎉</h2>
+            <p>Tu calificación es:</p>
+            <h1 style="font-size: 4em; color: #4CAF50;" id="finalScoreText">0/100</h1>
+            <p id="encouragement"></p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, set } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // 🔥 TUS CREDENCIALES DE FIREBASE (Ya configuradas)
+        const firebaseConfig = {
+            apiKey: "AIzaSyB1DIltaYB7uHLC3SdSfMASuRv3OnIGLGY",
+            authDomain: "teoria-color-santa-duran.firebaseapp.com",
+            databaseURL: "https://teoria-color-santa-duran-default-rtdb.firebaseio.com",
+            projectId: "teoria-color-santa-duran",
+            storageBucket: "teoria-color-santa-duran.firebasestorage.app",
+            messagingSenderId: "300616934381",
+            appId: "1:300616934381:web:895d1da7cb0ed6dc777de4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        let totalScore = 0;
+        let sectionScores = {1: 0, 2: 0, 3: 0, 4: 0};
+        let completedSections = {1: false, 2: false, 3: false, 4: false};
+        let selectedPrimary = [];
+        let imageUploaded = false;
+        let imageBase64 = '';
+        let studentId = null;
+
+        window.onload = function() {
+            initializeEventListeners();
+            setupAutoSave();
+        };
+
+        function initializeEventListeners() {
+            const primaryOptions = document.querySelectorAll('#primaryColors .color-option');
+            primaryOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const color = this.getAttribute('data-color');
+                    
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        selectedPrimary = selectedPrimary.filter(c => c !== color);
+                    } else {
+                        if (selectedPrimary.length < 3) {
+                            this.classList.add('selected');
+                            selectedPrimary.push(color);
+                        }
+                    }
+                    autoSaveData();
+                });
+            });
+        }
+
+        function setupAutoSave() {
+            const inputs = document.querySelectorAll('input[type="text"], input[type="checkbox"]');
+            inputs.forEach(input => {
+                input.addEventListener('change', autoSaveData);
+                input.addEventListener('blur', autoSaveData);
+            });
+        }
+
+        function showAutoSave() {
+            const autoSave = document.getElementById('autoSave');
+            autoSave.style.display = 'block';
+            setTimeout(() => {
+                autoSave.style.display = 'none';
+            }, 2000);
+        }
+
+        async function autoSaveData() {
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) return;
+
+            if (!studentId) {
+                studentId = Date.now().toString();
+            }
+
+            const data = {
+                studentName: studentName,
+                timestamp: new Date().toISOString(),
+                lastUpdate: new Date().toISOString(),
+                part1: {
+                    selectedColors: selectedPrimary,
+                    score: sectionScores[1]
+                },
+                part2: {
+                    mix1a: document.getElementById('mix1a').value,
+                    mix1b: document.getElementById('mix1b').value,
+                    mix2a: document.getElementById('mix2a').value,
+                    mix2b: document.getElementById('mix2b').value,
+                    mix3a: document.getElementById('mix3a').value,
+                    mix3b: document.getElementById('mix3b').value,
+                    score: sectionScores[2]
+                },
+                part3: {
+                    comp1: document.getElementById('comp1').value,
+                    comp2: document.getElementById('comp2').value,
+                    comp3: document.getElementById('comp3').value,
+                    score: sectionScores[3]
+                },
+                part4: {
+                    check1: document.getElementById('check1').checked,
+                    check2: document.getElementById('check2').checked,
+                    check3: document.getElementById('check3').checked,
+                    check4: document.getElementById('check4').checked,
+                    check5: document.getElementById('check5').checked,
+                    imageUploaded: imageUploaded,
+                    imageData: imageBase64,
+                    score: sectionScores[4]
+                },
+                totalScore: Object.values(sectionScores).reduce((a, b) => a + b, 0),
+                submitted: false
+            };
+
+            try {
+                await set(ref(database, 'assignments/' + studentId), data);
+                showAutoSave();
+            } catch (error) {
+                console.error('Error al guardar:', error);
+            }
+        }
+
+        window.normalizeColor = function(color) {
+            return color.toLowerCase().trim()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        };
+
+        window.checkPrimary = function() {
+            const correct = ['rojo', 'azul', 'amarillo'];
+            const isCorrect = selectedPrimary.length === 3 && 
+                             correct.every(c => selectedPrimary.includes(c)) &&
+                             selectedPrimary.every(c => correct.includes(c));
+            
+            const feedback = document.getElementById('feedback1');
+            
+            if (isCorrect) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '¡Excelente! Los colores primarios son Rojo, Azul y Amarillo. ✓';
+                sectionScores[1] = 20;
+                completedSections[1] = true;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = 'Intenta de nuevo. Los colores primarios son exactamente 3: Rojo, Azul y Amarillo.';
+                sectionScores[1] = 0;
+            }
+            
+            feedback.style.display = 'block';
+            updateScore();
+            autoSaveData();
+        };
+
+        window.checkSecondary = function() {
+            const correctMixes = {
+                1: {colors: ['rojo', 'amarillo'], name: 'Naranja'},
+                2: {colors: ['amarillo', 'azul'], name: 'Verde'},
+                3: {colors: ['azul', 'rojo'], name: 'Morado'}
+            };
+            
+            let correctCount = 0;
+            
+            for (let i = 1; i <= 3; i++) {
+                const input1 = window.normalizeColor(document.getElementById(`mix${i}a`).value);
+                const input2 = window.normalizeColor(document.getElementById(`mix${i}b`).value);
+                const inputs = [input1, input2].sort();
+                const correct = correctMixes[i].colors.sort();
+                
+                if (inputs.length === 2 && 
+                    inputs[0] === correct[0] && 
+                    inputs[1] === correct[1]) {
+                    correctCount++;
+                    document.getElementById(`mix${i}a`).style.borderColor = '#4CAF50';
+                    document.getElementById(`mix${i}a`).style.background = '#e8f5e9';
+                    document.getElementById(`mix${i}b`).style.borderColor = '#4CAF50';
+                    document.getElementById(`mix${i}b`).style.background = '#e8f5e9';
+                } else {
+                    document.getElementById(`mix${i}a`).style.borderColor = '#f44336';
+                    document.getElementById(`mix${i}a`).style.background = '#ffebee';
+                    document.getElementById(`mix${i}b`).style.borderColor = '#f44336';
+                    document.getElementById(`mix${i}b`).style.background = '#ffebee';
+                }
+            }
+            
+            const feedback = document.getElementById('feedback2');
+            
+            if (correctCount === 3) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '¡Perfecto! Has identificado todas las mezclas correctamente. ✓';
+                sectionScores[2] = 25;
+                completedSections[2] = true;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `Tienes ${correctCount} de 3 mezclas correctas.`;
+                sectionScores[2] = Math.round((correctCount / 3) * 25);
+            }
+            
+            feedback.style.display = 'block';
+            updateScore();
+            autoSaveData();
+        };
+
+        window.checkComplementary = function() {
+            const answers = [
+                {id: 'comp1', correct: ['verde']},
+                {id: 'comp2', correct: ['naranja', 'anaranjado']},
+                {id: 'comp3', correct: ['morado', 'violeta', 'purpura']}
+            ];
+            
+            let correctCount = 0;
+            
+            answers.forEach(answer => {
+                const input = document.getElementById(answer.id);
+                const value = window.normalizeColor(input.value);
+                
+                if (answer.correct.includes(value)) {
+                    correctCount++;
+                    input.style.borderColor = '#4CAF50';
+                    input.style.background = '#e8f5e9';
+                } else {
+                    input.style.borderColor = '#f44336';
+                    input.style.background = '#ffebee';
+                }
+            });
+            
+            const feedback = document.getElementById('feedback3');
+            
+            if (correctCount === 3) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '¡Muy bien! Conoces los colores complementarios perfectamente. ✓';
+                sectionScores[3] = 20;
+                completedSections[3] = true;
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `Tienes ${correctCount} de 3 respuestas correctas.`;
+                sectionScores[3] = Math.round((correctCount / 3) * 20);
+            }
+            
+            feedback.style.display = 'block';
+            updateScore();
+            autoSaveData();
+        };
+
+        window.updateCircleScore = function() {
+            const checkboxes = [
+                {id: 'check1', points: 5},
+                {id: 'check2', points: 10},
+                {id: 'check3', points: 10},
+                {id: 'check4', points: 5},
+                {id: 'check5', points: 5}
+            ];
+            
+            let score = 0;
+            let allChecked = true;
+            
+            checkboxes.forEach(checkbox => {
+                if (document.getElementById(checkbox.id).checked) {
+                    score += checkbox.points;
+                } else {
+                    allChecked = false;
+                }
+            });
+            
+            sectionScores[4] = score;
+            
+            if (allChecked && imageUploaded) {
+                completedSections[4] = true;
+            }
+            
+            updateScore();
+            autoSaveData();
+        };
+
+        window.handleImageUpload = function(event) {
+            const file = event.target.files[0];
+            
+            if (file) {
+                if (file.size > 1 * 1024 * 1024) {
+                    alert('La imagen es muy grande. Por favor selecciona una imagen menor a 1 MB.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageBase64 = e.target.result;
+                    document.getElementById('uploadedImage').src = imageBase64;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    imageUploaded = true;
+                    
+                    document.getElementById('check5').checked = true;
+                    updateCircleScore();
+                    autoSaveData();
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+
+        function updateScore() {
+            const total = Object.values(sectionScores).reduce((a, b) => a + b, 0);
+            document.getElementById('scoreDisplay').textContent = `Puntos: ${total}/100`;
+        }
+
+        window.submitAssignment = async function() {
+            const studentName = document.getElementById('studentName').value.trim();
+            
+            if (!studentName) {
+                alert('Por favor escribe tu nombre antes de enviar.');
+                return;
+            }
+
+            if (!studentId) {
+                studentId = Date.now().toString();
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submitBtn').disabled = true;
+
+            const totalScore = Object.values(sectionScores).reduce((a, b) => a + b, 0);
+
+            const finalData = {
+                studentName: studentName,
+                timestamp: new Date().toISOString(),
+                submittedAt: new Date().toISOString(),
+                part1: {
+                    selectedColors: selectedPrimary,
+                    score: sectionScores[1],
+                    completed: completedSections[1]
+                },
+                part2: {
+                    mix1a: document.getElementById('mix1a').value,
+                    mix1b: document.getElementById('mix1b').value,
+                    mix2a: document.getElementById('mix2a').value,
+                    mix2b: document.getElementById('mix2b').value,
+                    mix3a: document.getElementById('mix3a').value,
+                    mix3b: document.getElementById('mix3b').value,
+                    score: sectionScores[2],
+                    completed: completedSections[2]
+                },
+                part3: {
+                    comp1: document.getElementById('comp1').value,
+                    comp2: document.getElementById('comp2').value,
+                    comp3: document.getElementById('comp3').value,
+                    score: sectionScores[3],
+                    completed: completedSections[3]
+                },
+                part4: {
+                    check1: document.getElementById('check1').checked,
+                    check2: document.getElementById('check2').checked,
+                    check3: document.getElementById('check3').checked,
+                    check4: document.getElementById('check4').checked,
+                    check5: document.getElementById('check5').checked,
+                    imageUploaded: imageUploaded,
+                    imageData: imageBase64,
+                    score: sectionScores[4],
+                    completed: completedSections[4]
+                },
+                totalScore: totalScore,
+                submitted: true
+            };
+
+            try {
+                await set(ref(database, 'assignments/' + studentId), finalData);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('finalScoreText').textContent = `${totalScore}/100`;
+                
+                let encouragement = '';
+                if (totalScore >= 90) {
+                    encouragement = '¡Excelente trabajo! Dominas la teoría del color. 🌟';
+                } else if (totalScore >= 70) {
+                    encouragement = '¡Muy bien! Has aprendido mucho sobre los colores. 🎨';
+                } else if (totalScore >= 50) {
+                    encouragement = '¡Buen esfuerzo! Sigue practicando. 💪';
+                } else {
+                    encouragement = 'Sigue intentando, ¡puedes mejorar! 📚';
+                }
+                
+                document.getElementById('encouragement').textContent = encouragement;
+                document.getElementById('finalScore').style.display = 'block';
+                
+                window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+            } catch (error) {
+                console.error('Error al enviar:', error);
+                alert('Hubo un error al enviar tu asignación. Por favor intenta de nuevo.');
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('submitBtn').disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>

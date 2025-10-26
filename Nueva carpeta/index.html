@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teoría del Color - Santa Durán</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .teacher-name {
+            font-size: 1.1em;
+            color: #999;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .btn-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-card.student {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn-card.teacher {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .btn-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-desc {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border-left: 5px solid #2196F3;
+        }
+
+        .info-box h3 {
+            color: #1976D2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .info-box p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .buttons {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .btn-card {
+                padding: 30px 20px;
+            }
+
+            .btn-icon {
+                font-size: 3em;
+            }
+
+            .btn-title {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Teoría del Color 🎨</h1>
+            <p>Asignación de Arte</p>
+            <p class="teacher-name">Maestra: Santa Durán | 1er Grado</p>
+        </div>
+
+        <div class="buttons">
+            <a href="estudiante.html" class="btn-card student">
+                <div class="btn-icon">👨‍🎓</div>
+                <div class="btn-title">Estudiantes</div>
+                <div class="btn-desc">Completa tu asignación aquí</div>
+            </a>
+
+            <a href="profesor.html" class="btn-card teacher">
+                <div class="btn-icon">👩‍🏫</div>
+                <div class="btn-title">Profesora</div>
+                <div class="btn-desc">Panel de calificaciones</div>
+            </a>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 Instrucciones</h3>
+            <p><strong>Estudiantes:</strong> Haz clic en el botón azul para comenzar tu asignación sobre los colores primarios, secundarios y el círculo cromático.</p>
+            <p style="margin-top: 10px;"><strong>Profesora:</strong> Accede al panel rosado para revisar todas las asignaciones y exportar calificaciones.</p>
+        </div>
+    </div>
+</body>
+</html>
